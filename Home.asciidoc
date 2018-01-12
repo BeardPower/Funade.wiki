@@ -1,4 +1,45 @@
+ifndef::env-github[:icons: font]
+ifdef::env-github[]
+:status:
+:toc:
+:outfilesuffix: .adoc
+:caution-caption: :fire:
+:important-caption: :exclamation:
+:note-caption: :paperclip:
+:tip-caption: :bulb:
+:warning-caption: :warning:
+endif::[]
+
+:EAL: https://chrome.google.com/webstore/detail/etheraddresslookup/pdknmigbbbhmllnmgdfalmedcmcefdfn[EAL]
+:MetaMask: https://myetherwallet.github.io/knowledge-base/migration/moving-from-private-key-to-metamask.html[MetaMask]
+:Cryptonite: https://chrome.google.com/webstore/detail/cryptonite-by-metacert/keghdcpemohlojlglbiegihkljkgnige[Cryptonite]
+:MEW: https://www.myetherwallet.com/[MEW]
+:MEW_Getting_Started: https://myetherwallet.github.io/knowledge-base/getting-started/getting-started-new.html[started]
+:Exodus: https://www.exodus.io/[Exodus]
+:Electron: https://electronjs.org/[Electron]
+:Ledger: https://www.ledgerwallet.com/[Ledger]
+:Ledger_Nano_S: https://www.ledgerwallet.com/products/ledger-nano-s[Ledger Nano S]
+:Trezor: https://trezor.io/[TREZOR]
+:Bitpanda: https://www.bitpanda.com[Bitpanda]
+:Bitpanda_Referral: https://www.bitpanda.com/?ref=9074231584315130611[Writer's referral link]
+:AnycoinDirect: https://anycoindirect.eu[AnycoinDirect]
+:Coinbase: https://www.coinbase.com[coinbase]
+:Kraken: https://www.kraken.com/[Kraken]
+:Gdax: https://www.gdax.com/[GDAX]
+:Binance: https://www.binance.com/[Binance]
+:Gasstation: https://ethgasstation.info/[gas pricing website]
+:Etherscan: https://etherscan.io/[Etherscan]
+
 = RED, the ICO and myself
+
+.Disclaimer
+****
+These are my personal notes and are offered to provide an introduction to those members of the Red community who are unfamiliar with blockchains. They are neither endorsed by nor disapproved by the Red team.
+
+Any product or service recommendations in this document are mine and are not recommendations of the Red team.
+
+The User known as BeardPower.
+****
 
 .Note for the reader
 ****
@@ -86,7 +127,7 @@ Wallets are differentiated between the following types.
 
 NOTE: The creation of an Etherium wallet is completely free of charge and multiple wallets can be created for a single user.
 
-TIP: To prevent fishing attacks, it is recommended to install https://chrome.google.com/webstore/detail/etheraddresslookup/pdknmigbbbhmllnmgdfalmedcmcefdfn[EAL], https://myetherwallet.github.io/knowledge-base/migration/moving-from-private-key-to-metamask.html[MetaMask] or https://chrome.google.com/webstore/detail/cryptonite-by-metacert/keghdcpemohlojlglbiegihkljkgnige[Cryptonite]. The add-ons are available for different browsers. +
+TIP: To prevent fishing attacks, it is recommended to install {EAL}, {MetaMask}, or {Cryptonite}. The add-ons are available for different browsers. +
  +
 Always check the icon:lock[] symbol in the address field of your browser. +
  +
@@ -95,8 +136,8 @@ Always check the icon:lock[] symbol in the address field of your browser. +
 
 .Recommendations for specific wallets
   * Online wallets: every wallet on an exchange is an online wallet. A user of this exchange is not in control of his keys, and the wallets are connected to the internet. However, a high percentage of the funds, depending on the exchange up to 95%, are kept in cold wallets of the exchange you also have no control over. These wallets will be listed in a separate exchange section.
-* Software wallet: these come in various ways like desktop apps, mobile apps or browser apps/bridges. The recommended way is using https://www.myetherwallet.com/[MEW] (my ether wallet) or https://metamask.io/[MetaMask]. Getting https://myetherwallet.github.io/knowledge-base/getting-started/getting-started-new.html[started] with https://www.myetherwallet.com/[MEW] or bridging with https://metamask.io/[MetaMask].
-  ** https://www.myetherwallet.com/[MEW]
+* Software wallet: these come in various ways like desktop apps, mobile apps or browser apps/bridges. The recommended way is using {MEW} (my ether wallet) or {MetaMask}. Getting {MEW_Getting_Started} with {MEW} or bridging with {MetaMask}.
+  ** {MEW}
   *** free of charge
   *** supports various access methods to your wallet
   *** great features
@@ -104,17 +145,17 @@ Always check the icon:lock[] symbol in the address field of your browser. +
   *** can generate a paper
   *** supports hardware wallets
 
-  ** https://metamask.io/[MetaMask]
+  ** {MetaMask}
   *** free of charge
   *** acts as a bridge between MEW and your browser
   *** great features
   *** keys are generated locally and never leave the local MetaMask storage
   *** integrated anti-fishing and blacklisting features
-  *** supports paper and hardware wallets through https://www.myetherwallet.com/[MEW]
+  *** supports paper and hardware wallets through {MEW}
 
-  ** https://www.exodus.io/[Exodus]
+  ** {Exodus}
   *** free of charge
-  *** desktop app based on https://electronjs.org/[Electron]
+  *** desktop app based on {Electron}
   *** fancy UI
   *** easy to use
   *** supports many other crypto-coin and token wallets
@@ -122,11 +163,11 @@ Always check the icon:lock[] symbol in the address field of your browser. +
   *** supports hardware wallets
 
   * Paper wallets
-  ** nearly every wallet creation tool supports paper wallets directly, like https://www.myetherwallet.com/[MEW] or indirectly, as a paper wallet is just defined as "keys printed on paper".
-  ** Your keys engraved in wood, plastic, steel, gold... icon:hand-peace-o[]
+  ** nearly every wallet creation tool supports paper wallets directly, like {MEW} or indirectly, as a paper wallet is just defined as "keys printed on paper".
+  ** Your keys engraved in wood, plastic, steel, gold...
 
   * Hardware wallets
-  ** https://www.ledgerwallet.com/[Ledger] (recommended https://www.ledgerwallet.com/products/ledger-nano-s[Ledger Nano S])
+  ** {Ledger} (recommended {Ledger_Nano_S})
   *** very good value for money
   *** highest security
   *** supports multiple crypto-coins and token wallets_
@@ -134,7 +175,7 @@ Always check the icon:lock[] symbol in the address field of your browser. +
   *** keys never leave the device
   *** different models
 
-  ** https://trezor.io/[TREZOR]
+  ** {Trezor}
   *** more expensive than other hardware wallets
   *** bigger than other hardware wallets
   *** not as secure as other hardware wallets, but still high Security
@@ -173,10 +214,10 @@ IMPORTANT: If you are taking part in the RED ICO, which tokens are EC20 tokens, 
 
 ==== Where and how to buy/exchange cryptocurrencies?
 
-Always do your due diligence, when buying from an exchange. There are a lot more of exchanges out there, but these are the ones the writer has experience with. If a reader knows other reliable ones, please drop the writer a message or feel free to add it to the wiki entry. Thank you! icon:thumbs-o-up[]
+Always do your due diligence, when buying from an exchange. There are a lot more of exchanges out there, but these are the ones the writer has experience with. If a reader knows other reliable ones, please drop the writer a message or feel free to add it to the wiki entry. Thank you!
 
 .Exchanges, where Ether can be bought directly with fiat money
-  * https://www.bitpanda.com[Bitpanda] Feel free to use the writer's referral link https://www.bitpanda.com/?ref=9074231584315130611[Writer's Bitpanda Link]
+  * {Bitpanda} Feel free to use the {Bitpanda_Referral}
   ** Austrian company (crypto friendly regulations)
   ** reliable and fast
   ** can send to a contract address
@@ -185,7 +226,7 @@ Always do your due diligence, when buying from an exchange. There are a lot more
   ** great amount of payment options
   ** KYC is done through video ident (MICK is recommended)
 
-  * https://anycoindirect.eu[AnycoinDirect]
+  * {AnycoinDirect}
   ** Dutch company
   ** reliable and fast
   ** fees are marked up and shown at checkout
@@ -193,7 +234,7 @@ Always do your due diligence, when buying from an exchange. There are a lot more
   ** great amount of payment options
   ** KYC is done through ID and selfie check
 
-  * https://www.coinbase.com[coinbase]
+  * {Coinbase}
   ** US company
   ** bad customer support and sometimes long waiting times
   ** fees are marked up and shown on checkout
@@ -202,20 +243,20 @@ Always do your due diligence, when buying from an exchange. There are a lot more
   ** KYC is done through automated ID and selfie check
 
 .Exchanges, where Ether can be traded (for more advanced users)
-  * https://www.kraken.com/[Kraken]
+  * {Kraken}
   ** US company
   ** sometimes long waiting sometimes
   ** trading exchange only
   ** fiat money only transferrable through bank transfer
   ** KYC is done through ID and half-automated
 
-  * https://www.gdax.com/[GDAX]
+  * {Gdax}
   ** US company
-  ** trading exchange of coinbase (they are the same company)
-  ** same payment options as coinbase
-  ** same KYC as coinbase
+  ** trading exchange of {Coinbase} (they are the same company)
+  ** same payment options as {Coinbase}
+  ** same KYC as {coinbase}
 
-  * https://www.binance.com/[Biance]
+  * {Binance}
   ** Chinese company
   ** does not support fiat Money
   ** trading exchange only
@@ -226,7 +267,7 @@ Always do your due diligence, when buying from an exchange. There are a lot more
  ** supports specifying the gas fee and the gas limit
  ** please read the <<ICO>> section, as it's the same task for sending cryptocurrencies
 
-NOTE: Buying/Trading cryptocurrencies on an exchange instead of a pure fiat to cryptocurreny exchange has cheaper fees as the latter will sell you their currencies, they already have in their wallets. The currencies of the former, are exchanged by market participants.
+NOTE: Buying/Trading cryptocurrencies on an exchange instead of a pure fiat to cryptocurrency exchange has cheaper fees as the latter will sell you their currencies, they already have in their wallets. The currencies of the former, are exchanged by market participants.
 
 IMPORTANT: Most, if not all of the exchanges support 2FA and it's highly recommend to use for increasing your account security. The 2FA is compatible with authenticator apps from Google, Microsoft, and other companies.
 
@@ -255,11 +296,11 @@ Depending on the utilization of the Etherium network, the gas price increases, w
 
 NOTE: Minders sort the transactions based on gwei spent for the transaction. The more is spent on a transaction, the more likely the transaction is being completed.
 
-Transactions with the standard gwei of 20 and a gas limit of 21000 are thrown into the transaction pool as well but are marked as a pending transaction and executed on a low priority.
+Transactions with the standard _gwei_ of 20 and a gas limit of 21000 are thrown into the transaction pool as well but are marked as a pending transaction and executed on a low priority.
 
 ===== How to find the right gas and gas limit
 
-To make sure the transaction will not run _out of gas_, the reader should always take a look at the https://ethgasstation.info/[gas pricing website]. The site will show you, based on the utilization of the Etherium network, the different settings for each tier (SafeLow, Standard, and Fast), as well as your settings.
+To make sure the transaction will not run _out of gas_, the reader should always take a look at the {Gasstation}. The site will show you, based on the utilization of the Etherium network, the different settings for each tier (SafeLow, Standard, and Fast), as well as your settings.
 
 .Recommended gas fee and gas limit
 TIP: The writer suggests a gas fee of 50 gwei and a gas limit of 50000, when the Etherium network is saturated. With these settings, transactions should be completed within 5-15 minutes.
@@ -269,12 +310,12 @@ NOTE: The maximum gas fee is 100 gwei, but the gas limit is not limited itself.
 
 [[Transaction]]
 ==== Getting the transaction onto the Blockchain
-Now it's time to start your preferred wallet software (not to be mixed with a software wallet), e.g., Exodus or MEW. Follow the instructions to specify the wallet/contract address, which was given to the participant in the ICO by the company running the ICO or, in case of a normal transaction, the wallet address of the person, an asset should be transferred to by the sender. Once you send the transaction, a so called Tsx (transaction ID) will be posted to your wallet software as a string of alphanumeric series of characters or/and a link (e.g. https://etherscan.io/[Etherscan]). You can click this directly or copy it, depending on the wallet software used.
+Now it's time to start your preferred wallet software (not to be mixed with a software wallet), e.g., Exodus or MEW. Follow the instructions to specify the wallet/contract address, which was given to the participant in the ICO by the company running the ICO or, in case of a normal transaction, the wallet address of the person, an asset should be transferred to by the sender. Once you send the transaction, a so called Tsx (transaction ID) will be posted to your wallet software as a string of alphanumeric series of characters or/and a link (e.g. {Etherscan}). You can click this directly or copy it, depending on the wallet software used.
 
 ==== How can the transaction status be checked?
 
 Networks like Etherium are using a distributed ledger, where anyone can look up past, current and pending transaction. Anyone can check the balance of assets stored on the wallets if they know the wallet address.
-A recommended service for displaying the ledger data is https://etherscan.io/[Etherscan]. Just paste the alphanumeric series of characters from <<Transaction>> into the input field on the top right. Depending on the saturation of the Etherium network, it can take some seconds or up to a minute, the transaction will appear on the site. If the information on the wallet itself is needed, the wallet address can also be entered. Keep in mind, that this site is only for Etherium.
+A recommended service for displaying the ledger data is {Etherscan}. Just paste the alphanumeric series of characters from <<Transaction>> into the input field on the top right. Depending on the saturation of the Etherium network, it can take some seconds or up to a minute, the transaction will appear on the site. If the information on the wallet itself is needed, the wallet address can also be entered. Keep in mind, that this site is only for Etherium.
 Different cryptocurrencies can use different ledgers, so check the relevant ledger.
 
 .Keep your private keys safe and secure
