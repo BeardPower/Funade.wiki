@@ -33,7 +33,7 @@ The public key can be shared with anyone, and it does not need to be kept secret
 TIP: A cold wallet should be used for maximum security, which will be explained later on.
 
 [[Keys]]
-==== What are the keys used for exactly and do they look like?
+==== What are the keys used for exactly and what do they look like?
 
 Private key:: It is random and used to derive the public key from. The _private key_ has a length of 64 hexadecimal characters and a size of 256 bits or 32 bytes.
 
@@ -84,7 +84,7 @@ Wallets are differentiated between the following types.
   * Paper wallets: are _cold wallets_, which store the keys on a piece of paper. The creation of those is achieved by printing out the keys or by writing them down by hand. Some creation utilities also offer the key's representation as QR-Codes, so they can quickly be scanned in by a software wallet. Usability of these highly secure wallets is limited, as the keys need to be typed by hand, whenever they are used or need to be scanned by some third party app. They are also not resistant to water or fire damages. To conquer these problems, some companies are also providing _paper wallets_ made out of steel. Their significant advantage is their high security, as the keys are never shared with any third party entity.
   * Hardware wallets: are _cold wallets_, which store keys on dedicated hardware, running a highly secure operating system and tamper-proof chips. They come with USB connectors or cables so that they can interact securely with a computer. Usability is limited in a similar way to paper wallets, as you always have to use the dedicated device for transactions. However, they offer the highest level of security, as the keys will never leave the device, even when connected to a computer. The mathematical functions are executed on the device. The transactions can be managed with the device itself or software, which comes with the them as a package. Additionally, they offer other services like 2FA (two factor authentication, PGP or ssh).
 
-INFO: The creation of an Etherium wallet is completely free of charge and multiple wallets can be created for a single user.
+NOTE: The creation of an Etherium wallet is completely free of charge and multiple wallets can be created for a single user.
 
 TIP: To prevent fishing attacks, it is recommended to install https://chrome.google.com/webstore/detail/etheraddresslookup/pdknmigbbbhmllnmgdfalmedcmcefdfn[EAL], https://myetherwallet.github.io/knowledge-base/migration/moving-from-private-key-to-metamask.html[MetaMask] or https://chrome.google.com/webstore/detail/cryptonite-by-metacert/keghdcpemohlojlglbiegihkljkgnige[Cryptonite]. The add-ons are available for different browsers. +
  +
@@ -95,7 +95,7 @@ Always check the icon:lock[] symbol in the address field of your browser. +
 
 .Recommendations for specific wallets
   * Online wallets: every wallet on an exchange is an online wallet. A user of this exchange is not in control of his keys, and the wallets are connected to the internet. However, a high percentage of the funds, depending on the exchange up to 95%, are kept in cold wallets of the exchange you also have no control over. These wallets will be listed in a separate exchange section.
-* Software wallet: these come in various ways like desktop apps, mobile apps or browser apps/bridges. The recommended way is using https://www.myetherwallet.com/[MEW] (my ether wallet) or https://metamask.io/(MetaMask). Getting https://myetherwallet.github.io/knowledge-base/getting-started/getting-started-new.html[started] with https://www.myetherwallet.com/[MEW] or bridging with https://metamask.io/[MetaMask].
+* Software wallet: these come in various ways like desktop apps, mobile apps or browser apps/bridges. The recommended way is using https://www.myetherwallet.com/[MEW] (my ether wallet) or https://metamask.io/[MetaMask]. Getting https://myetherwallet.github.io/knowledge-base/getting-started/getting-started-new.html[started] with https://www.myetherwallet.com/[MEW] or bridging with https://metamask.io/[MetaMask].
   ** https://www.myetherwallet.com/[MEW]
   *** free of charge
   *** supports various access methods to your wallet
