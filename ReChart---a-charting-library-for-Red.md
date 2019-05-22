@@ -1,9 +1,9 @@
 # Synopsis
 
-ReChart is a full-fledged charting- and trading (ReTrade will use ReChart as it's base) software written in Red (Red/System for performance critical parts). The goal is to have the following features implemented:
+ReChart is a full-fledged charting- and trading (ReTrade will use ReChart as it's base) software written in Red (Red/System for performance-critical parts). The goal is to have the following features implemented:
 
 - multiple chart-types like Candle-Sticks, Renko, Bars, Scatter, Pie, Point&Figure, Kagi, Range, ...
-- multiple draw-styles like candle, hollow candles, lines, bars, stars, dots, ...
+- multiple draw-styles like candles, hollow candles, lines, bars, stars, dots, ...
 - various indicators like SMA, Ichimoku, ATR,...
 - indicators on indicators (data in → indicator → data out; stack-able)
 - volume analysis tools like market-profile, number-bars, VSA and order-flow
@@ -14,7 +14,7 @@ ReChart is a full-fledged charting- and trading (ReTrade will use ReChart as it'
 - integrated update and sharing features
 
 # Mandatory Chart types
-ReChart should at least offer the standard chart-tyes fiund in software-packages like Office:
+ReChart should at least offer the standard chart-tyes found in software-packages like Office:
 https://support.office.com/en-us/article/Available-chart-types-in-Office-a6187218-807e-4103-9e0a-27cdb19afb90
 
 # Implemented/PoC Chart types/elements
@@ -27,7 +27,7 @@ https://support.office.com/en-us/article/Available-chart-types-in-Office-a618721
 
 # Architecture
 
-ReChart's main element is a Canvas, which everything can be drawn on and is implemented as a **face!**. The canvas is separated into regions, which hold their own data and drawing-elements.
+ReChart's main element is a Canvas, which everything can be drawn on and is implemented as a **face!**. The canvas is separated into regions, which hold their data and drawing-elements.
 The following example explains the idea:
 
 Canvas: holds the scales (horizontal and vertical scales) and all other regions
@@ -41,7 +41,7 @@ Canvas: holds the scales (horizontal and vertical scales) and all other regions
 A new region is added below the latest region but they can switch positions. Each indicator can be added to a region. The logic of adding a new indicator is the following:
 
 → adding an indicator to an existing region will add it as an overlay to the existing region
-→ adding an indicator to a new region will add the region with it's indicator below the latest region
+→ adding an indicator to a new region will add the region with its indicator below the latest region
 
 → indicators can use other indicator's data as input
 
@@ -101,7 +101,7 @@ Cons:
     
     reduce block
 
-The plug-in will create and return a draw-block if the data was valid. It will return an empty block on invalid data.
+The plug-in would create and return a draw-block if the data was valid. It will return an empty block on invalid data.
 
 ## Scales
 
@@ -118,12 +118,12 @@ Pros:
 
 - event handling of the scales is separated
 - no hit-box testing
-- scales manipulates the chart not the other way round
+- scales manipulate the chart not the other way round
 
 Cons:
 
 - may have a performance impact because of the use of multiple faces
-- charts are drawn in a face! hierarchy
+- Charts are drawn in a face! hierarchy
 
 ### Scales implemented as a drawing block of the chart
 
@@ -138,7 +138,7 @@ Pros:
 Cons:
 
 - event handling is don by the canvas and logic needs to be implemented for the scales
-- hit-box testing is needed
+- hit-box testing is required
 - canvas manipulated data not the other way round
 
 ## Aggregators
@@ -156,9 +156,9 @@ Whenever the data-aggregation equals the period, a new chart-element will be dra
 
 ## Data-feeds and data-format
 
-Time-series data is simple in construction, highly compressible and fast but needs a high-quality data-feed. I therfore suggest the use of the [DTC](https://www.dtcprotocol.org/) protocol for the data-feed and [TeaFiles](http://discretelogics.com/teafiles/) for the data format. Both are stable, high-performance and free solutions crafted especially for time-series data.
+Time-series data is simple in construction, highly compressible and fast but needs a high-quality data-feed. I, therefore, suggest the use of the [DTC](https://www.dtcprotocol.org/) protocol for the data-feed and [TeaFiles](http://discretelogics.com/teafiles/) for the data format. Both are stable, high-performance and free solutions crafted especially for time-series data.
 
 ### Structure of a time-series data in memory:
 
-Each data-point consists of Timestamp, Open, High, Low, Close, Volume (TOHLCV). Each single component is stored in an array of a fixed size. The array is a FIFO queue.
+Each data point consists of Timestamp, Open, High, Low, Close, Volume (TOHLCV). Every single component is stored in an array of a fixed size. The array is a FIFO queue.
 By using an array for each component, only the data needed can be passed to an indicator/strategy. A flag of the aggregator function will also specify which array will be available/data stored, so the application will only store and use the data it needs.
