@@ -43,6 +43,8 @@ A new region is added below the latest region but they can switch positions. Eac
 → adding an indicator to an existing region will add it as an overlay to the existing region
 → adding an indicator to a new region will add the region with its indicator below the latest region
 
+> what do you mean by "below"?
+
 → indicators can use other indicator's data as input
 
 ## Plugin-System
@@ -55,6 +57,8 @@ E.g. Point&Figure can be plotted with various styles: candle, bar, X and O, star
 The API is kept simple but very flexible by utilizing parse.
 
 The following shows the API interface and it's usage with an example of the chart-style "dot".
+
+> does that mean that there will be multiple separate styles, not global `chart` style with options?
 
 Each plugin defines a context named after the plug-in:
 
@@ -125,6 +129,8 @@ Cons:
 - may have a performance impact because of the use of multiple faces
 - Charts are drawn in a face! hierarchy
 
+> Cons: this limits charts look. I don’t think it’s worth it, separate event handling is not that much work. Imagine `tab-panel` would be split into two faces - tabs and tab-area. It doesn’t makes much sense, styles should be self-contained.
+
 ### Scales implemented as a drawing block of the chart
 
 Scales will be implemented as a drawing-block and is an element of the canvas.
@@ -141,6 +147,8 @@ Cons:
 - hit-box testing is required
 - canvas manipulated data not the other way round
 
+> see above
+
 ## Aggregators
 
 Incoming time-series data needs to be aggregated depending on the chart type. There are two categories of aggregation/chart-types:
@@ -154,6 +162,8 @@ Time-independent aggregation aggregates the incoming data based on a given perio
 
 Whenever the data-aggregation equals the period, a new chart-element will be drawn. Different chart-types have different aggregation logic, which will be implemented in a plug-in.
 
+> There should be also third type (or variation of first type) - value-dependent aggregation: when certain number of values is reached, update the chart.
+
 ## Data-feeds and data-format
 
 Time-series data is simple in construction, highly compressible and fast but needs a high-quality data-feed. I, therefore, suggest the use of the [DTC](https://www.dtcprotocol.org/) protocol for the data-feed and [TeaFiles](http://discretelogics.com/teafiles/) for the data format. Both are stable, high-performance and free solutions crafted especially for time-series data.
@@ -162,3 +172,5 @@ Time-series data is simple in construction, highly compressible and fast but nee
 
 Each data point consists of Timestamp, Open, High, Low, Close, Volume (TOHLCV). Every single component is stored in an array of a fixed size. The array is a FIFO queue.
 By using an array for each component, only the data needed can be passed to an indicator/strategy. A flag of the aggregator function will also specify which array will be available/data stored, so the application will only store and use the data it needs.
+
+> This is very trade-chart centric. There’s a lot of charts that don’t need 5 values per data point, two or one is enough usually. This rule should be more relaxed to support non-trading data.
