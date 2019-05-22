@@ -47,7 +47,7 @@ A new region is added below the latest region but they can switch positions. Eac
 
 ## Plugin-System
 
-Every element should be implemented as a plug-in (chart-types, chart-styles, scales, indicators,...). This enables combining chart-styles with chart-types without the need to re-implement a different chart-style for every chart-type.
+Every element should be implemented as a plug-in (chart-types, chart-styles, scales, indicators...). This enables combining chart-styles with chart-types without the need to re-implement a different chart-style for every chart-type.
 E.g. Point&Figure can be plotted with various styles: candle, bar, X and O, stars, dots,...
 
 ### API
@@ -93,7 +93,7 @@ Pros:
 Cons:
 
 - the caller needs to know what data the plugin needs
-- the data can not be passed with explicit types
+- the data cannot be passed with explicit types
 
     if parse data rule [
         block: compose ['fill-pen (body-color) 'pen (border-color) 'circle as-pair position/x position/y - value width * 0.5]
@@ -101,7 +101,7 @@ Cons:
     
     reduce block
 
-The plug-in would create and return a draw-block if the data was valid. It will return an empty block on invalid data.
+The plug-in would create and return a draw-block if the data were valid. It will return an empty block on invalid data.
 
 ## Scales
 
@@ -137,7 +137,7 @@ Pros:
 
 Cons:
 
-- event handling is don by the canvas and logic needs to be implemented for the scales
+- event handling is done by the canvas and logic needs to be implemented for the scales
 - hit-box testing is required
 - canvas manipulated data not the other way round
 
