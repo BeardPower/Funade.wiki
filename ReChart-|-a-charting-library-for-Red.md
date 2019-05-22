@@ -179,4 +179,4 @@ Each data point consists of Timestamp, Open, High, Low, Close, Volume (TOHLCV). 
 By using an array for each component, only the data needed can be passed to an indicator/strategy. A flag of the aggregator function will also specify which array will be available/data stored, so the application will only store and use the data it needs.
 
 > This is very trade-chart centric. There’s a lot of charts that don’t need 5 values per data point, two or one is enough usually. This rule should be more relaxed to support non-trading data.
->> I agree on that and that's why I split the data into independent arrays. If the chart only needs 2 values per data-point there will only be 2 arrays used. The aggregator will create the necessary arrays.
+>> I agree on that and that's why I decided to split the data into independent arrays. If the chart only needs 2 values per data-point there will only be 2 arrays used. The aggregator will create the necessary arrays. Let me rephrase it: Each data-point uses the data needed which is stored seperately in corresponding arrays.
