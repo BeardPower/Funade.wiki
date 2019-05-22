@@ -1,0 +1,164 @@
+# Synopsis
+
+ReChart is a full-fledged charting- and trading (ReTrade will use ReChart as it's base) software written in Red (Red/System for performance critical parts). The goal is to have the following features implemented:
+
+- multiple chart-types like Candle-Sticks, Renko, Bars, Scatter, Pie, Point&Figure, Kagi, Range, ...
+- multiple draw-styles like candle, hollow candles, lines, bars, stars, dots, ...
+- various indicators like SMA, Ichimoku, ATR,...
+- indicators on indicators (data in → indicator → data out; stack-able)
+- volume analysis tools like market-profile, number-bars, VSA and order-flow
+- strategies (bots)
+- various data-feeds like Bardata, Cryptocurrencies, Forex, iQFeed, Quandl, TT, CQG,...
+- plugins to extend everything from chart-types to draw-styles to feeds
+- console-mode and GUI mode
+- integrated update and sharing features
+
+# Mandatory Chart types
+ReChart should at least offer the standard chart-tyes fiund in software-packages like Office:
+https://support.office.com/en-us/article/Available-chart-types-in-Office-a6187218-807e-4103-9e0a-27cdb19afb90
+
+# Implemented/PoC Chart types/elements
+- pie/donut
+- bar/column
+- line
+- scatter
+- scales
+- animation/tweeing as a PoC
+
+# Architecture
+
+ReChart's main element is a Canvas, which everything can be drawn on and is implemented as a **face!**. The canvas is separated into regions, which hold their own data and drawing-elements.
+The following example explains the idea:
+
+Canvas: holds the scales (horizontal and vertical scales) and all other regions
+
+→ region 1 holds the chart-data like Point&Figure
+
+→ region 2 holds an indicator like ATR
+
+→ region 3 holds a volume indicator
+
+A new region is added below the latest region but they can switch positions. Each indicator can be added to a region. The logic of adding a new indicator is the following:
+
+→ adding an indicator to an existing region will add it as an overlay to the existing region
+→ adding an indicator to a new region will add the region with it's indicator below the latest region
+
+→ indicators can use other indicator's data as input
+
+## Plugin-System
+
+Every element should be implemented as a plug-in (chart-types, chart-styles, scales, indicators,...). This enables combining chart-styles with chart-types without the need to re-implement a different chart-style for every chart-type.
+E.g. Point&Figure can be plotted with various styles: candle, bar, X and O, stars, dots,...
+
+### API
+
+The API is kept simple but very flexible by utilizing parse.
+
+The following shows the API interface and it's usage with an example of the chart-style "dot".
+
+Each plugin defines a context named after the plug-in:
+
+    dot: context [
+
+Each plug-in implements the function "plot". It takes only one input-parameter "data", which contains every information needed for the plug-in.
+
+    plot: func [
+        data [block!]
+        /local
+            rule [block!]
+            block [block!]
+        return: [block!]
+    ]
+
+The body of the plot function will implement the parsing rule and draw-block creation.
+
+    block: copy []
+    
+    rule: [
+        set value           [integer! | float!]
+        set position        pair!
+        set width           integer!
+        set border-color    [lit-word! | word! | tuple!]
+        set body-color      [lit-word! | word! | tuple!]
+    ]
+
+The data is parsed by the rule defined in the plug-in.
+
+Pros:
+
+- the plugin knows which data it needs and how to handle it
+- the plugin will not crash on invalid data passed to it
+- the plugin will not draw anything on invalid data passed to it
+
+Cons:
+
+- the caller needs to know what data the plugin needs
+- the data can not be passed with explicit types
+
+    if parse data rule [
+        block: compose ['fill-pen (body-color) 'pen (border-color) 'circle as-pair position/x position/y - value width * 0.5]
+    ]
+    
+    reduce block
+
+The plug-in will create and return a draw-block if the data was valid. It will return an empty block on invalid data.
+
+## Scales
+
+Scales are a special element as they manipulate how data is presented to the user. They can scale, pan and zoom the visual representation of the data on the canvas.
+
+Therefore there are two design considerations.
+
+### Scales implemented as a face!
+
+Scales will be implemented as a **face!** as the parent ****of the canvas.
+This approach has the following pros and cons
+
+Pros:
+
+- event handling of the scales is separated
+- no hit-box testing
+- scales manipulates the chart not the other way round
+
+Cons:
+
+- may have a performance impact because of the use of multiple faces
+- charts are drawn in a face! hierarchy
+
+### Scales implemented as a drawing block of the chart
+
+Scales will be implemented as a drawing-block and is an element of the canvas.
+This approach has the following pros and cons
+
+Pros:
+
+- may have better performance because of the lack of a face hierarchy
+- it's just a draw-block as all other elements
+
+Cons:
+
+- event handling is don by the canvas and logic needs to be implemented for the scales
+- hit-box testing is needed
+- canvas manipulated data not the other way round
+
+## Aggregators
+
+Incoming time-series data needs to be aggregated depending on the chart type. There are two categories of aggregation/chart-types:
+
+1. time-dependent
+2. time-independent
+
+Time-dependent aggregation aggregates the incoming data based on a given period. The period is based on time. E.g. 1 minute, 20 minutes, 5 days, etc.
+
+Time-independent aggregation aggregates the incoming data based on a given period as well, but the period can be everything different from time. E.g. ticks, volume, trades, etc.
+
+Whenever the data-aggregation equals the period, a new chart-element will be drawn. Different chart-types have different aggregation logic, which will be implemented in a plug-in.
+
+## Data-feeds and data-format
+
+Time-series data is simple in construction, highly compressible and fast but needs a high-quality data-feed. I therfore suggest the use of the [DTC](https://www.dtcprotocol.org/) protocol for the data-feed and [TeaFiles](http://discretelogics.com/teafiles/) for the data format. Both are stable, high-performance and free solutions crafted especially for time-series data.
+
+### Structure of a time-series data in memory:
+
+Each data-point consists of Timestamp, Open, High, Low, Close, Volume (TOHLCV). Each single component is stored in an array of a fixed size. The array is a FIFO queue.
+By using an array for each component, only the data needed can be passed to an indicator/strategy. A flag of the aggregator function will also specify which array will be available/data stored, so the application will only store and use the data it needs.
