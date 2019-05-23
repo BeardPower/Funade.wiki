@@ -45,6 +45,7 @@ A new region is added below the latest region but they can switch positions. Eac
 
 > what do you mean by "below"?
 >> Imagine the complete canvas is region 1 with a basic chart on it. When adding a new indicator/chart that should not be layered on top of the existing one, the existing chart-region will be scaled in the y-axis and the new region with the second indicator-chart will be drawn below. Like splitting an editor window vertically.
+>> I see, but why vertically? What if I want to split it horizontally? And how to add new layer?
 
 → indicators can use other indicator's data as input
 
@@ -61,6 +62,7 @@ The following shows the API interface and it's usage with an example of the char
 
 > does that mean that there will be multiple separate styles, not global `chart` style with options?
 >> Yes. The global chart-styles will just be implemented as a plugin as well instead of implementing them in the code-base. Any chart-style can be applied to any chart-type. E.g. a candle-stick chart, bar chart etc. can use boxes, hollow-boxes, stars, dots as the "candle"
+>> Ok, that makes sense, I guess.
 
 Each plugin defines a context named after the plug-in:
 
@@ -133,6 +135,7 @@ Cons:
 
 > Cons: this limits charts look. I don’t think it’s worth it, separate event handling is not that much work. Imagine `tab-panel` would be split into two faces - tabs and tab-area. It doesn’t makes much sense, styles should be self-contained.
 >> How will it limit chart looks? The scales can be placed anywhere and their look is specified through it's plugin. I agree, event-handling is not that much work it's just a decision what element is driven the others (the scale driving the canvas or the other way round; zooming and panning can be achieved through the scales as well). I agree that styles should be self-contained but is the scale a part of the style? I think of the scale as the driver of the chart.
+>>> If you want to place scales anywhere, for example on top of chart, then you need to use some negative offsets with manual placement and you're losing advantage of automatic placing by VID system. If scales are driver of the chart than you can argue that tab buttons are driver of tab style and should be separate face. 
 
 ### Scales implemented as a drawing block of the chart
 
@@ -168,6 +171,7 @@ Whenever the data-aggregation equals the period, a new chart-element will be dra
 
 > There should be also third type (or variation of first type) - value-dependent aggregation: when certain number of values is reached, update the chart.
 >> Yes, both chart-types can be seen as a value-dependent aggregation: Time-dependent chart's depend on the time value and the time-independent charts on a different value. They are just called time-independent because they depend on a different value then time.
+>>> Ok.
 
 ## Data-feeds and data-format
 
@@ -180,3 +184,4 @@ By using an array for each component, only the data needed can be passed to an i
 
 > This is very trade-chart centric. There’s a lot of charts that don’t need 5 values per data point, two or one is enough usually. This rule should be more relaxed to support non-trading data.
 >> I agree on that and that's why I decided to split the data into independent arrays. If the chart only needs 2 values per data-point there will only be 2 arrays used. The aggregator will create the necessary arrays. Let me rephrase it: Each data-point uses the data needed which is stored seperately in corresponding arrays.
+>>> I see, that makes sense.
