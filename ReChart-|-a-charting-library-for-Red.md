@@ -2,13 +2,18 @@
 
 ReChart is a full-fledged charting- and trading (ReTrade will use ReChart as it's base) software written in Red (Red/System for performance-critical parts). The goal is to have the following features implemented:
 
+Charting:
 - multiple chart-types like Candle-Sticks, Renko, Bars, Scatter, Pie, Point&Figure, Kagi, Range, ...
 - multiple draw-styles like candles, hollow candles, lines, bars, stars, dots, ...
+
+Trading:
+- volume analysis tools like market-profile, number-bars, VSA and order-flow
 - various indicators like SMA, Ichimoku, ATR,...
 - indicators on indicators (data in → indicator → data out; stack-able)
-- volume analysis tools like market-profile, number-bars, VSA and order-flow
 - strategies (bots)
 - various data-feeds like Bardata, Cryptocurrencies, Forex, iQFeed, Quandl, TT, CQG,...
+
+Both:
 - plugins to extend everything from chart-types to draw-styles to feeds
 - console-mode and GUI mode
 - integrated update and sharing features
@@ -16,6 +21,52 @@ ReChart is a full-fledged charting- and trading (ReTrade will use ReChart as it'
 # Mandatory Chart types
 ReChart should at least offer the standard chart-tyes found in software-packages like Office:
 https://support.office.com/en-us/article/Available-chart-types-in-Office-a6187218-807e-4103-9e0a-27cdb19afb90
+
+## Elements of a Chart
+There are a few significant frameworks/libs which should be taken as an inspiration and ideas but also serve as a blueprint for the specific chart types. The supported chart-types of bot frameworks/libs are feature-complete and offer a wide array of various customizations.
+- https://matplotlib.org
+- https://www.tug.org/PSTricks/main.cgi/
+- http://www.texample.net/tikz/examples/
+- https://oss.oetiker.ch/rrdtool/
+- http://www.gnuplot.info/
+
+TiKZ, PGF, and PSTricks offer much more than charts, but for this project, only the charting functionalities are being considered.
+
+RRDTool is unique because it's a round-robin database for storing and visualizing a specific amount of data which is set at creation time.
+
+![Taken from https://matplotlib.org/](https://matplotlib.org/_images/anatomy.png)
+
+The image was taken from https://matplotlib.org/_images/anatomy.png.
+
+A chart has many elements which we need to implement. Refer to the picture above:
+- ticks (major and minor)
+- tick labels (major and minor)
+- axis
+- axis labels
+- lines
+- grid
+- legend
+- spines
+- axes
+
+Charts can either be static or dynamic/interactive. The differences are:
+- animations
+- showing tool-tips when hovered over the chart elements
+- zooming into the chart (e.g., a candlestick chart; if zoomed into a candle it would show a new chart using a finer-grained aggregation)
+- 2D and 3D plots
+
+Every single element should be user-definable:
+- fonts (color, size)
+- length, color, line type and width of ticks, axis, spines, grids, and legend
+- ticks need to be shown based on the size of the tick-label, so the labels are not colliding
+- legend placement (corners, middle, free-form)
+- arrowheads
+- cartesian and polar coordinates
+
+Multiple charts can share the same canvas (axes), which can be achieved by using sections as described below.
+
+Implementation of the tools needs to be distinguishing between charting and trading. Charts offer axes and represent the data as a whole.
+Trading would be an application using single or multiple charts combined with other widgets like input fields, text-areas, tex-grids, indicator and element management, trade entry, position management, trade analysis and more.
 
 # Implemented/PoC Chart types/elements
 - pie/donut
@@ -90,7 +141,7 @@ The body of the plot function will implement the parsing rule and draw-block cre
         set body-color      [lit-word! | word! | tuple!]
     ]
 
-The data is parsed by the rule defined in the plug-in.
+The rule defined in the plug-in parses the data.
 
 Pros:
 
@@ -133,9 +184,9 @@ Cons:
 - may have a performance impact because of the use of multiple faces
 - Charts are drawn in a face! hierarchy
 
-> Cons: this limits charts look. I don’t think it’s worth it, separate event handling is not that much work. Imagine `tab-panel` would be split into two faces - tabs and tab-area. It doesn’t makes much sense, styles should be self-contained.
->> How will it limit chart looks? The scales can be placed anywhere and their look is specified through it's plugin. I agree, event-handling is not that much work it's just a decision what element is driven the others (the scale driving the canvas or the other way round; zooming and panning can be achieved through the scales as well). I agree that styles should be self-contained but is the scale a part of the style? I think of the scale as the driver of the chart.
->>> If you want to place scales anywhere, for example on top of chart, then you need to use some negative offsets with manual placement and you're losing advantage of automatic placing by VID system. If scales are driver of the chart than you can argue that tab buttons are driver of tab style and should be separate face. 
+> Cons: this limits charts look. I don’t think it’s worth it, separate event handling is not that much work. Imagine `tab-panel` would be split into two faces - tabs and tab-area. It doesn’t make much sense, styles should be self-contained.
+>> How will it limit chart looks? The scales can be placed anywhere and their look is specified through its plugin. I agree event-handling is not that much work it's just a decision what element has driven the others (the scale driving the canvas or the other way round; zooming and panning can be achieved through the scales as well). I agree that styles should be self-contained but is the scale a part of the style? I think of the scale as the driver of the chart.
+>>> If you want to place scales anywhere, for example on top of chart, then you need to use some negative offsets with manual placement and you're losing the advantage of automatic placing by VID system. If scales are the driver of the chart than you can argue that tab buttons are the driver of tab style and should be separate face. 
 
 ### Scales implemented as a drawing block of the chart
 
@@ -170,7 +221,7 @@ Time-independent aggregation aggregates the incoming data based on a given perio
 Whenever the data-aggregation equals the period, a new chart-element will be drawn. Different chart-types have different aggregation logic, which will be implemented in a plug-in.
 
 > There should be also third type (or variation of first type) - value-dependent aggregation: when certain number of values is reached, update the chart.
->> Yes, both chart-types can be seen as a value-dependent aggregation: Time-dependent chart's depend on the time value and the time-independent charts on a different value. They are just called time-independent because they depend on a different value then time.
+>> Yes, both chart-types can be seen as a value-dependent aggregation: Time-dependent charts depend on the time value and the time-independent charts on a different value. They are just called time-independent because they depend on a different value then time.
 >>> Ok.
 
 ## Data-feeds and data-format
@@ -183,5 +234,5 @@ Each data point consists of Timestamp, Open, High, Low, Close, Volume (TOHLCV). 
 By using an array for each component, only the data needed can be passed to an indicator/strategy. A flag of the aggregator function will also specify which array will be available/data stored, so the application will only store and use the data it needs.
 
 > This is very trade-chart centric. There’s a lot of charts that don’t need 5 values per data point, two or one is enough usually. This rule should be more relaxed to support non-trading data.
->> I agree on that and that's why I decided to split the data into independent arrays. If the chart only needs 2 values per data-point there will only be 2 arrays used. The aggregator will create the necessary arrays. Let me rephrase it: Each data-point uses the data needed which is stored seperately in corresponding arrays.
+>> I agree on that and that's why I decided to split the data into independent arrays. If the chart only needs 2 values per data-point there will only be 2 arrays used. The aggregator will create the necessary arrays. Let me rephrase it: Each data-point uses the data needed which is stored separately in corresponding arrays.
 >>> I see, that makes sense.
